@@ -20,50 +20,39 @@ public class AddItemToCartCommandHandler : ICommandHandler<AddItemToCartCommand,
 
     public async Task<Result<Guid>> Handle(AddItemToCartCommand command, CancellationToken cancellationToken)
     {
-        OrderItem item = new OrderItem()
+        var order = await _unitOfWork.Orders
+            .GetPendingOrderByUserIdAsync(command.UserId, cancellationToken);
+
+        if (order is null)
+        {
+            order = new Domain.Entities.Order
+            {
+                Id = Guid.NewGuid(),
+                UserId = command.UserId,
+                Status = OrderStatus.Pending,
+                CreatedAt = DateTime.UtcNow
+            };
+
+            _unitOfWork.Orders.AddOrder(order);
+        }
+
+        var item = new OrderItem
         {
             Id = Guid.NewGuid(),
             ProductName = command.AddItemModel.Name,
             Amount = command.AddItemModel.Amount,
+            OrderId = order.Id
         };
 
-        var pendingOrder = await _unitOfWork.Orders.GetPendingOrderByUserIdAsync(command.UserId);
-
-        if (pendingOrder is not null)
-        {
-            pendingOrder.Items.Add(item);
-
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
-
-            _logger.LogInformation(
-                "Item {ProductName} added to order {OrderId} for user {UserId}",
-                item.ProductName,
-                pendingOrder.Id,
-                command.UserId);
-
-            return Result<Guid>.Success(pendingOrder.Id);
-        }
-
-        Domain.Entities.Order newOrder = new Domain.Entities.Order()
-        {
-            Id = Guid.NewGuid(),
-            UserId = command.UserId,
-            Status = OrderStatus.Pending,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = null,
-            Items = new List<OrderItem>() { item }
-        };
-
-        _unitOfWork.Orders.AddOrder(newOrder);
+        _unitOfWork.Orders.AddItem(item);
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         _logger.LogInformation(
-            "Item {ProductName} added to order {OrderId} for user {UserId}",
-            item.ProductName,
-            newOrder.Id,
-            command.UserId);
+            "Item {ItemId} added to order {OrderId}.",
+            item.Id,
+            order.Id);
 
-        return Result<Guid>.Success(newOrder.Id);
+        return Result<Guid>.Success(order.Id);
     }
 }

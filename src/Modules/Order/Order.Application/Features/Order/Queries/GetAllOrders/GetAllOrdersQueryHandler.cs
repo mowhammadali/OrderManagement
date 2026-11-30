@@ -21,20 +21,20 @@ public class GetAllOrdersQueryHandler
         _logger = logger;
     }
 
-    public async Task<Result<List<OrderDto>>> Handle(GetAllOrdersQuery request, CancellationToken cancellationToken)
+    public async Task<Result<List<OrderDto>>> Handle(GetAllOrdersQuery command, CancellationToken cancellationToken)
     {
         _logger.LogInformation(
             "Getting orders for user {UserId}",
-            request.UserId);
+            command.UserId);
 
-        var orders = await _unitOfWork.Orders.GetAllOrdersAsync(request.UserId);
+        var orders = await _unitOfWork.Orders.GetAllOrdersAsync(command.UserId, cancellationToken);
 
         var result = _mapper.Map<List<OrderDto>>(orders);
 
         _logger.LogInformation(
             "Retrieved {OrderCount} orders for user {UserId}",
             result.Count,
-            request.UserId);
+            command.UserId);
 
         return Result<List<OrderDto>>.Success(result);
     }

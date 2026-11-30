@@ -22,6 +22,10 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
 
         builder.Property(x => x.CreatedAt)
             .IsRequired();
+        
+        builder.HasIndex(x => x.UserId)
+            .IsUnique()
+            .HasFilter("[Status] = 'Pending'");
 
         builder.HasMany(x => x.Items)
             .WithOne(x => x.Order)

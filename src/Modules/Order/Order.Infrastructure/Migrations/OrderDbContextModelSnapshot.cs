@@ -44,6 +44,10 @@ namespace Order.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasFilter("[Status] = 'Pending'");
+
                     b.ToTable("Orders", (string)null);
                 });
 

@@ -27,7 +27,7 @@ public class GetOrderQueryHandler : IQueryHandler<GetOrderQuery, OrderDto>
             command.OrderId,
             command.UserId);
 
-        var order = await _unitOfWork.Orders.GetOrderByIdAsync(command.OrderId);
+        var order = await _unitOfWork.Orders.GetOrderByIdAsync(command.OrderId , cancellationToken);
 
         if (order is null)
         {
