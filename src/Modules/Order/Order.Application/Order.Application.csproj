@@ -12,10 +12,11 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\BuildingBlocks\OrderManagement.Shared\OrderManagement.Shared.csproj" />
+    <ProjectReference Include="..\Order.Domain\Order.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Features\OrderItem\Queries\" />
+    <Folder Include="Features\Order\Queries\" />
   </ItemGroup>
 
 </Project>

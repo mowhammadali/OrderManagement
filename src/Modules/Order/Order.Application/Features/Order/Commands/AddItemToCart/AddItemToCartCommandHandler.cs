@@ -1,7 +1,7 @@
 ﻿using Order.Application.Contracts;
 using OrderManagement.Shared.Result;
 
-namespace Order.Application.Features.OrderItem.Commands.AddItemToCart;
+namespace Order.Application.Features.Order.Commands.AddItemToCart;
 
 public class AddItemToCartCommandHandler : ICommandHandler<AddItemToCartCommand , Guid>
 {
