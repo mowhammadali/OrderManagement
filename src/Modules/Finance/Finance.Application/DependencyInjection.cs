@@ -5,7 +5,7 @@ namespace Finance.Application;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddPaymentApplication(
+    public static IServiceCollection AddFinanceApplication(
         this IServiceCollection services)
     {
         services.AddMediatR(cfg =>

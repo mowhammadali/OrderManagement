@@ -11,10 +11,9 @@ public sealed class GetAllPaymentsQueryHandler : IQueryHandler<GetAllPaymentsQue
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    private readonly Logger<GetAllPaymentsQueryHandler> _logger;
+    private readonly ILogger<GetAllPaymentsQueryHandler> _logger;
 
-
-    public GetAllPaymentsQueryHandler(IUnitOfWork unitOfWork, Logger<GetAllPaymentsQueryHandler> logger, IMapper mapper)
+    public GetAllPaymentsQueryHandler(IUnitOfWork unitOfWork, ILogger<GetAllPaymentsQueryHandler> logger, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
         _logger = logger;

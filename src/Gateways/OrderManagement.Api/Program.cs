@@ -1,4 +1,6 @@
 using System.Text.Json.Serialization;
+using Finance.Application;
+using Finance.Infrastructure;
 using Order.Application;
 using Order.Infrastructure;
 using Serilog;
@@ -31,6 +33,9 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddOrderApplication();
 builder.Services.AddOrderInfrastructure(configuration);
+
+builder.Services.AddFinanceApplication();
+builder.Services.AddFinanceInfrastructure(configuration);
 
 var app = builder.Build();
 
