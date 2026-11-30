@@ -13,9 +13,12 @@ public class OrderRepository : IOrderRepository
         _orderDbContext = orderDbContext;
     }
 
-    public Task<Domain.Entities.Order?> GetOrderByIdAsync(Guid orderId)
+    public async Task<Domain.Entities.Order?> GetOrderByIdAsync(Guid orderId)
     {
-        throw new NotImplementedException();
+        var order = await _orderDbContext.Orders.Include(x => x.Items)
+            .FirstOrDefaultAsync(x => x.Id == orderId);
+
+        return order;
     }
 
     public async Task<Domain.Entities.Order?> GetPendingOrderByUserIdAsync(int userId)
@@ -28,7 +31,8 @@ public class OrderRepository : IOrderRepository
 
     public async Task<List<Domain.Entities.Order>> GetAllOrdersAsync(int userId)
     {
-        var orders = await _orderDbContext.Orders.Include(x => x.Items).Where(x => x.UserId == userId).ToListAsync();
+        var orders = await _orderDbContext.Orders.Include(x => x.Items)
+            .Where(x => x.UserId == userId).ToListAsync();
 
         return orders;
     }

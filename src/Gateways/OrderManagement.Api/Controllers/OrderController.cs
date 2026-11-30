@@ -1,8 +1,11 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Order.Application.DTOs.Order;
 using Order.Application.DTOs.OrderItem;
 using Order.Application.Features.Order.Commands.AddItemToCart;
 using Order.Application.Features.Order.Queries.GetAllOrders;
+using Order.Application.Features.Order.Queries.GetOrder;
+using OrderManagement.Api.Extensions;
 
 namespace OrderManagement.Api.Controllers;
 
@@ -18,7 +21,7 @@ public class OrderController : Controller
     }
 
     [HttpPost("cart/items")]
-    public async Task<IActionResult> AddItemToCartAsync([FromHeader(Name = "X-User-Id")] int? userId,
+    public async Task<ActionResult<Guid>> AddItemToCartAsync([FromHeader(Name = "X-User-Id")] int? userId,
         [FromBody] AddItemDto request)
     {
         if (userId == null)
@@ -34,11 +37,31 @@ public class OrderController : Controller
             return Ok(response.Value);
         }
 
-        return BadRequest(response.Error);
+        return this.ToErrorResult(response.Error);
+    }
+
+    [HttpPost("cart/{orderId}")]
+    public async Task<ActionResult<OrderDto>> GetOrderByIdAsync([FromHeader(Name = "X-User-Id")] int? userId,
+        [FromRoute] Guid orderId)
+    {
+        if (userId is null)
+        {
+            return Unauthorized();
+        }
+
+        var query = new GetOrderQuery(orderId, userId.Value);
+        var response = await _sender.Send(query);
+
+        if (response.IsSuccess)
+        {
+            return Ok(response.Value);
+        }
+
+        return this.ToErrorResult(response.Error);
     }
 
     [HttpGet("orders")]
-    public async Task<IActionResult> GetAllOrdersAsync([FromHeader(Name = "X-User-Id")] int? userId)
+    public async Task<ActionResult<List<OrderDto>>> GetAllOrdersAsync([FromHeader(Name = "X-User-Id")] int? userId)
     {
         if (userId is null)
         {
@@ -53,6 +76,6 @@ public class OrderController : Controller
             return Ok(response.Value);
         }
 
-        return BadRequest(response.Error);
+        return this.ToErrorResult(response.Error);
     }
 }
