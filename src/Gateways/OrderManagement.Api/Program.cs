@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Order.Application;
 using Order.Infrastructure;
 using Serilog;
@@ -8,7 +9,15 @@ var builder = WebApplication.CreateBuilder(args);
 
 var configuration = builder.Configuration;
 
-builder.Services.AddControllers();
+builder.Services
+    .AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(
+            new JsonStringEnumConverter()
+        );
+    });
+
 builder.Host.UseSerilog((context, configuration) =>
 {
     configuration
