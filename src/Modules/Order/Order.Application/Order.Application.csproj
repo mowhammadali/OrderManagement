@@ -14,4 +14,8 @@
     <ProjectReference Include="..\..\..\BuildingBlocks\OrderManagement.Shared\OrderManagement.Shared.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Features\OrderItem\Queries\" />
+  </ItemGroup>
+
 </Project>
