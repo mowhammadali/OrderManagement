@@ -16,11 +16,21 @@ public class OrderController : Controller
     }
 
     [HttpGet("orders")]
-    public async Task<IActionResult> GetAllOrdersAsync()
+    public async Task<IActionResult> GetAllOrdersAsync([FromHeader(Name = "X-User-Id")] int? userId = null)
     {
-        var query = new GetAllOrdersQuery(3);
-        var orders = await _sender.Send(query);
+        if (userId is null)
+        {
+            return Unauthorized();
+        }
         
-        return Ok(orders);
+        var query = new GetAllOrdersQuery(userId.Value);
+        var response = await _sender.Send(query);
+
+        if (response.IsSuccess)
+        {
+            return Ok(response.Value);
+        }
+
+        return BadRequest(response.Error.Message);
     }
 }

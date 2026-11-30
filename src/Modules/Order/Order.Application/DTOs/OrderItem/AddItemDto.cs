@@ -1,3 +1,3 @@
 ﻿namespace Order.Application.DTOs.OrderItem;
 
-public record AddItemDto(string Name, decimal Price);
+public record AddItemDto(string Name, decimal Amount);

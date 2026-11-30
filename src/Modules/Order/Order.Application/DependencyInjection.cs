@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Order.Application.Mapping;
 
 namespace Order.Application;
 
@@ -9,6 +10,9 @@ public static class DependencyInjection
     {
         services.AddMediatR(cfg =>
             cfg.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly));
+
+        services.AddAutoMapper(cfg => { },
+            typeof(OrderProfile));
 
         return services;
     }
