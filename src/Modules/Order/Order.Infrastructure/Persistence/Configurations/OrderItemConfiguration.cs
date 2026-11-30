@@ -12,11 +12,11 @@ public class OrderItemConfiguration : IEntityTypeConfiguration<OrderItem>
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.ItemName)
+        builder.Property(x => x.ProductName)
             .IsRequired()
             .HasMaxLength(200);
 
-        builder.Property(x => x.Price)
+        builder.Property(x => x.Amount)
             .IsRequired();
     }
 }

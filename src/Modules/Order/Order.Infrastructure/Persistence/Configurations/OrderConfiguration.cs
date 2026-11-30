@@ -12,7 +12,7 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.CustomerId)
+        builder.Property(x => x.UserId)
             .IsRequired();
 
         builder.Property(x => x.Status)
@@ -24,7 +24,7 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
             .IsRequired();
 
         builder.HasMany(x => x.Items)
-            .WithOne()
+            .WithOne(x => x.Order)
             .HasForeignKey(x => x.OrderId)
             .OnDelete(DeleteBehavior.Cascade);
     }
