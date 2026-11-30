@@ -17,7 +17,7 @@ public class GetAllOrdersQueryHandler
 
     public async Task<Result<List<OrderEntitiy>>> Handle(GetAllOrdersQuery request, CancellationToken cancellationToken)
     {
-        var orders = await _unitOfWork.Orders.GetOrders(request.UserId);
+        var orders = await _unitOfWork.Orders.GetAllOrdersAsync(request.UserId);
 
         return Result<List<OrderEntitiy>>.Success(orders);
     }

@@ -12,15 +12,15 @@ public class OrderRepository : IOrderRepository
         _orderDbContext = orderDbContext;
     }
 
-    public Task<Domain.Entities.Order?> GetOrderById(Guid orderId)
+    public Task<Domain.Entities.Order?> GetOrderByIdAsync(Guid orderId)
     {
         throw new NotImplementedException();
     }
 
-    public async Task<List<Domain.Entities.Order>> GetOrders(int userId)
+    public async Task<List<Domain.Entities.Order>> GetAllOrdersAsync(int userId)
     {
         var orders = await _orderDbContext.Orders.Where(x => x.UserId == userId).ToListAsync();
-        
+
         return orders;
     }
 }
