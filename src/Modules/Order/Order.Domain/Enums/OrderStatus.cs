@@ -5,4 +5,5 @@ public enum OrderStatus
     Pending,
     Confirmed,
     Processing,
+    Completed
 }

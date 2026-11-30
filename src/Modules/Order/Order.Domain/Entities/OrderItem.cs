@@ -3,8 +3,8 @@
 public sealed class OrderItem
 {
     public Guid Id { get; init; }
-    public string ItemName { get; set; } = null!;
-    public decimal Price { get; set; }
+    public string ProductName { get; set; } = null!;
+    public decimal Amount { get; set; }
     public Guid OrderId { get; set; }
     public Order Order { get; set; } = null!;
 }
