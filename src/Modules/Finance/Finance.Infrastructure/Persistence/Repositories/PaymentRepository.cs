@@ -21,8 +21,10 @@ public class PaymentRepository : IPaymentRepository
         return payments;
     }
 
-    public Task CreatePaymentAsync(Payment payment, CancellationToken cancellationToken)
+    public async Task CreatePaymentAsync(Payment payment, CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        await _financeDbContext.Payments.AddAsync(
+            payment,
+            cancellationToken);
     }
 }
