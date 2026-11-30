@@ -1,3 +1,4 @@
+using Order.Application;
 using Order.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +12,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddOrderApplication();
 builder.Services.AddOrderInfrastructure(configuration);
 
 var app = builder.Build();
