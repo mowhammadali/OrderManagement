@@ -1,4 +1,4 @@
-﻿using Order.Application.Contracts;
+﻿using OrderManagement.Shared.Messaging;
 
 namespace Order.Application.Features.Order.Commands.RemoveItem;
 

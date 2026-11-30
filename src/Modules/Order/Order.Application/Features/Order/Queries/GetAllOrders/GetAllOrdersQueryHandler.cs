@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 using Order.Application.Abstractions.Caching;
 using Order.Application.Abstractions.Persistence;
 using Order.Application.Common;
-using Order.Application.Contracts;
+using OrderManagement.Shared.Messaging;
 using Order.Application.DTOs.Order;
 using OrderManagement.Shared.Result;
 

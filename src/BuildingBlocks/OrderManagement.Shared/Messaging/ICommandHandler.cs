@@ -1,10 +1,10 @@
 ﻿using MediatR;
 using OrderManagement.Shared.Result;
 
-namespace Order.Application.Contracts;
+namespace OrderManagement.Shared.Messaging;
 
 public interface ICommandHandler<TCommand>
-    : IRequestHandler<TCommand, Result>
+    : IRequestHandler<TCommand, Result.Result>
     where TCommand : ICommand
 {
 }

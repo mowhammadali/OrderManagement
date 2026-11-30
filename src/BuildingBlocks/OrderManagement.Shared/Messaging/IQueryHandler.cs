@@ -1,7 +1,7 @@
 ﻿using MediatR;
 using OrderManagement.Shared.Result;
 
-namespace Order.Application.Contracts;
+namespace OrderManagement.Shared.Messaging;
 
 public interface IQueryHandler<TQuery, TResponse>
     : IRequestHandler<TQuery, Result<TResponse>>

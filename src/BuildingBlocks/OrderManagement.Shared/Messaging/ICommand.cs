@@ -1,9 +1,9 @@
 ﻿using MediatR;
 using OrderManagement.Shared.Result;
 
-namespace Order.Application.Contracts;
+namespace OrderManagement.Shared.Messaging;
 
-public interface ICommand : IRequest<Result>
+public interface ICommand : IRequest<Result.Result>
 {
 }
 

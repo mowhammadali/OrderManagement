@@ -1,4 +1,4 @@
-﻿using Order.Application.Contracts;
+﻿using OrderManagement.Shared.Messaging;
 using Order.Application.DTOs.Order;
 namespace Order.Application.Features.Order.Queries.GetAllOrders;
 

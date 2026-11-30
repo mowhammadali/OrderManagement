@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.Extensions.Logging;
 using Order.Application.Abstractions.Persistence;
-using Order.Application.Contracts;
+using OrderManagement.Shared.Messaging;
 using Order.Application.DTOs.Order;
 using OrderManagement.Shared.Result;
 

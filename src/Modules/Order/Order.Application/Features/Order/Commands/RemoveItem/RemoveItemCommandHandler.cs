@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using Order.Application.Abstractions.Persistence;
-using Order.Application.Contracts;
+using OrderManagement.Shared.Messaging;
 using Order.Domain.Enums;
 using OrderManagement.Shared.Result;
 

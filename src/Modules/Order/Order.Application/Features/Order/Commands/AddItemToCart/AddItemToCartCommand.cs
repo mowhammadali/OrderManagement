@@ -1,4 +1,4 @@
-﻿using Order.Application.Contracts;
+﻿using OrderManagement.Shared.Messaging;
 using Order.Application.DTOs.OrderItem;
 
 namespace Order.Application.Features.Order.Commands.AddItemToCart;
