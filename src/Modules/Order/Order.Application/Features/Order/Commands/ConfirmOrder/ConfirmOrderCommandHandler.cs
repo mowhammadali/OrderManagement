@@ -1,6 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
+using Order.Application.Abstractions.Messaging;
 using Order.Application.Abstractions.Persistence;
 using Order.Domain.Enums;
+using OrderManagement.Contracts.Events;
 using OrderManagement.Shared.Messaging;
 using OrderManagement.Shared.Result;
 
@@ -9,12 +11,15 @@ namespace Order.Application.Features.Order.Commands.ConfirmOrder;
 public class ConfirmOrderCommandHandler : ICommandHandler<ConfirmedOrderCommand>
 {
     private readonly IUnitOfWork _unitOfWork;
+    private readonly IEventPublisher _eventPublisher;
     private readonly ILogger<ConfirmOrderCommandHandler> _logger;
 
-    public ConfirmOrderCommandHandler(IUnitOfWork unitOfWork, ILogger<ConfirmOrderCommandHandler> logger)
+    public ConfirmOrderCommandHandler(IUnitOfWork unitOfWork, ILogger<ConfirmOrderCommandHandler> logger,
+        IEventPublisher eventPublisher)
     {
         _unitOfWork = unitOfWork;
         _logger = logger;
+        _eventPublisher = eventPublisher;
     }
 
     public async Task<Result> Handle(
@@ -62,6 +67,17 @@ public class ConfirmOrderCommandHandler : ICommandHandler<ConfirmedOrderCommand>
         order.Status = OrderStatus.Confirmed;
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+        var orderConfirmedEvent = new OrderConfirmedEvent(
+            order.Id,
+            order.UserId,
+            order.Items.Sum(x => x.Amount),
+            DateTime.UtcNow
+        );
+
+        await _eventPublisher.PublishAsync(
+            orderConfirmedEvent,
+            cancellationToken);
 
         _logger.LogInformation(
             "Order {OrderId} successfully confirmed.",
