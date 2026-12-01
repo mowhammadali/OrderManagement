@@ -1,5 +1,6 @@
 ﻿using Finance.Infrastructure.Messaging;
 using MassTransit;
+using Order.Infrastructure.Messaging;
 
 namespace OrderManagement.Api.Configurations;
 
@@ -12,6 +13,7 @@ public static class MassTransitConfiguration
         services.AddMassTransit(x =>
         {
             x.AddConsumer<OrderConfirmedConsumer>();
+            x.AddConsumer<PaymentCreatedConsumer>();
 
             x.UsingRabbitMq((context, cfg) =>
             {

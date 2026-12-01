@@ -1,5 +1,7 @@
-﻿using Finance.Application.Abstractions.Persistence;
+﻿using Finance.Application.Abstractions.Messaging;
+using Finance.Application.Abstractions.Persistence;
 using Microsoft.Extensions.Logging;
+using OrderManagement.Contracts.Events;
 using OrderManagement.Shared.Messaging;
 using OrderManagement.Shared.Result;
 
@@ -9,14 +11,16 @@ public class CreatePaymentCommandHandler
     : ICommandHandler<CreatePaymentCommand, Guid>
 {
     private readonly IUnitOfWork _unitOfWork;
+    private readonly IEventPublisher _eventPublisher;
     private readonly ILogger<CreatePaymentCommandHandler> _logger;
 
     public CreatePaymentCommandHandler(
         IUnitOfWork unitOfWork,
-        ILogger<CreatePaymentCommandHandler> logger)
+        ILogger<CreatePaymentCommandHandler> logger, IEventPublisher eventPublisher)
     {
         _unitOfWork = unitOfWork;
         _logger = logger;
+        _eventPublisher = eventPublisher;
     }
 
     public async Task<Result<Guid>> Handle(
@@ -47,6 +51,18 @@ public class CreatePaymentCommandHandler
         _unitOfWork.Payments.Add(payment);
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+        var paymentCreatedEvent = new PaymentCreatedEvent(
+            payment.Id,
+            payment.OrderId,
+            payment.UserId,
+            payment.Amount,
+            payment.PaymentDate
+        );
+
+        await _eventPublisher.PublishAsync(
+            paymentCreatedEvent,
+            cancellationToken);
 
         _logger.LogInformation(
             "Payment {PaymentId} created for OrderId {OrderId}.",

@@ -1,4 +1,6 @@
-﻿using Finance.Application.Abstractions.Persistence;
+﻿using Finance.Application.Abstractions.Messaging;
+using Finance.Application.Abstractions.Persistence;
+using Finance.Infrastructure.Messaging;
 using Finance.Infrastructure.Persistence;
 using Finance.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -17,6 +19,7 @@ public static class DependencyInjection
 
         services.AddScoped<IPaymentRepository, PaymentRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<IEventPublisher, MassTransitEventPublisher>();
 
         return services;
     }
