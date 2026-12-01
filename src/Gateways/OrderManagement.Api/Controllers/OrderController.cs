@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Order.Application.DTOs.Order;
 using Order.Application.DTOs.OrderItem;
 using Order.Application.Features.Order.Commands.AddItemToCart;
+using Order.Application.Features.Order.Commands.ConfirmOrder;
 using Order.Application.Features.Order.Commands.RemoveItem;
 using Order.Application.Features.Order.Queries.GetAllOrders;
 using Order.Application.Features.Order.Queries.GetOrder;
@@ -56,6 +57,26 @@ public class OrderController : Controller
         if (response.IsSuccess)
         {
             return Ok(response.Value);
+        }
+
+        return this.ToErrorResult(response.Error);
+    }
+
+    [HttpPost("confirm")]
+    public async Task<IActionResult> ConfirmOrderAsync([FromHeader(Name = "X-User-Id")] int? userId,
+        [FromBody] ConfirmOrderDto reques)
+    {
+        if (userId is null)
+        {
+            return Unauthorized();
+        }
+
+        var command = new ConfirmedOrderCommand(userId.Value, reques.OrderId);
+        var response = await _sender.Send(command);
+
+        if (response.IsSuccess)
+        {
+            return Ok("The order has been confirmed");
         }
 
         return this.ToErrorResult(response.Error);
