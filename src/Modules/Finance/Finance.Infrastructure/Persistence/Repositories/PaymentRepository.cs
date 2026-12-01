@@ -13,6 +13,16 @@ public class PaymentRepository : IPaymentRepository
         _financeDbContext = dbContext;
     }
 
+    public async Task<Payment?> GetByOrderIdAsync(
+        Guid orderId,
+        CancellationToken cancellationToken = default)
+    {
+        return await _financeDbContext.Payments
+            .FirstOrDefaultAsync(
+                x => x.OrderId == orderId,
+                cancellationToken);
+    }
+
     public async Task<List<Payment>> GetPaymentAsync(int userId, CancellationToken cancellationToken)
     {
         var payments = await _financeDbContext.Payments.Where(x => x.UserId == userId)
@@ -21,10 +31,8 @@ public class PaymentRepository : IPaymentRepository
         return payments;
     }
 
-    public async Task CreatePaymentAsync(Payment payment, CancellationToken cancellationToken)
+    public void Add(Payment payment)
     {
-        await _financeDbContext.Payments.AddAsync(
-            payment,
-            cancellationToken);
+        _financeDbContext.Payments.Add(payment);
     }
 }
